@@ -92,9 +92,9 @@ nmap -sV -p 8000 localhost
 ```
 Question: *Is there a difference with the output?*
 
-**Difference:** There is a new **VERSION** column, and the service name changed from `http-alt` to `http`. Nmap now knows the exact software: *SimpleHTTPServer 0.6 on Python 3.14.10*.
+**Difference:** There is a new **version** column, and the service name changed from `http-alt` to `http`. Nmap now knows the exact software which are *SimpleHTTPServer 0.6 on Python 3.14.10*.
 
-**Why:** With `-sV`, Nmap sends real probes to the open port and reads the reply (the banner). So it identifies what is *really* running, instead of guessing from the port number. This is why the scan took **6.93 seconds** instead of 0.15 seconds. It has more work to do.
+**Why:** With `-sV`, Nmap sends real probes to the open port and reads the reply (the banner). So it identifies what is really running, instead of guessing from the port number. This is why the scan took **6.93 seconds** instead of 0.15 seconds. It has more work to do.
 
 **Why it matters for security:** Knowing the exact version lets an attacker or a defender look up known vulnerabilities (CVEs) for that version.
 
@@ -122,7 +122,7 @@ nmap -sT -p 8000 localhost
 
 **Difference:** The result is the same which is port 8000 open, `http-alt`, and it finished in 0.05 seconds.
 
-**Why:** `-sT` completes the **full TCP 3-way handshake** which are SYN, then SYN/ACK, then ACK with the port, and then closes the connection. A SYN scan (`-sS`) stops half-way: it sends SYN, gets SYN/ACK, and then sends RST without finishing. So:
+**Why:** `-sT` completes the **full TCP 3-way handshake** which are SYN, then SYN/ACK, then ACK with the port, and then closes the connection. A SYN scan (`-sS`) stops half-way which mean it sends SYN, gets SYN/ACK, and then sends RST without finishing. So:
 
 | Scan | How it works | Needs raw packets (root)? | Noise |
 |---|---|---|---|
@@ -164,7 +164,7 @@ My first scan of ports 1-1000 with the default settings was very slow. Nmap show
 Warning: 45.33.32.156 giving up on port because retransmission cap hit (10).
 ```
 
-**Why it was slow:** Most ports on scanme are **filtered**. A firewall silently drops the packets instead of replying. Nmap cannot tell if a packet was lost or dropped, so it sends the probe again, waits, and repeats up to 10 times for each port. With so many silent ports, the scan takes a long time. Many students also scanned the same server at the same time, which can make it slower.
+**Why it was slow:** Most ports on scanme are **filtered**. A firewall silently drops the packets instead of replying. Nmap cannot tell if a packet was lost or dropped, so it sends the probe again, waits, and repeats up to 10 times for each port. With so many silent ports, the scan takes a long time.
 
 Later on, I made it faster with these options:
 
@@ -211,7 +211,7 @@ nmap -F scanme.nmap.org
 
 ## Lab B: Metasploit port scanning
 
-**What is Metasploit?** It is a large framework used for penetration testing. It has many *modules*. The `auxiliary/scanner` modules do scanning and information gathering and do not exploit anything. In this lab I used it as a port scanner and compared it with Nmap.
+**What is Metasploit?** It is a large framework used for penetration testing. It has many *modules*. The `auxiliary/scanner` modules do scanning and information gathering and do not exploit anything. 
 
 ### Step 1: Start Metasploit
 
@@ -304,7 +304,8 @@ When I tried to start the Python server a second time, I got `OSError: [Errno 98
 
 **Result:** Metasploit's TCP scan reported **`10.0.2.15:8000 - TCP OPEN`**.
 
-**Is it the same as Nmap?** - Yes, the **final result is the same**. Both tools found that **port 8000 is open** on my Kali machine. Nmap used `localhost`, and Metasploit used `10.0.2.15`. These are two addresses of the same machine and the same server.
+**Is it the same as Nmap?** 
+- Yes, the **final result is the same**. Both tools found that **port 8000 is open** on my Kali machine. Nmap used `localhost`, and Metasploit used `10.0.2.15`. These are two addresses of the same machine and the same server.
 
 But there are differences between the tools:
 
@@ -347,18 +348,20 @@ With the filter `ftp || ftp-data`, the traffic shows an anonymous FTP login and 
 ```
 https://tinyurl.com/yr5zprz4
 ```
+
 ![Packet in Wireshark](images/c2-packet2-icmp-flag.png)
 ![Packet in Wireshark code](images/c2-packet2-result.png)
+
 **Result of the link:** [write here what the page shows when you open it]
 
 The chat messages on port 4444 and ports 8888 to 10112 look like movie dialogue and decoy traffic.
 
-Then i decode it using a website: www.dcode.fr/tic-tac-toe-cipher . And got the result which is **EXMACHINAAVA** or **EX MACHINA AVA**
+Then i decode it using a website: www.dcode.fr/tic-tac-toe-cipher 
+And got the result which is **EXMACHINAAVA** or **EX MACHINA AVA**
+
 ![Packet in Wireshark flag](images/c2-packet2-flag.png)
 
 ### Part 3: Nmap output, TTL and Nessus
-
-You **import** it so Nessus shows the results on its screen. The file shows a scan of `192.168.232.139` (Metasploitable 2) done on 21 Oct 2021.
 
 ### Step 1: Open Nessus
 
@@ -402,7 +405,8 @@ Open the scan. You will see three tabs:
 | Green | Low | Small risk |
 | Blue | Info | Information only |
 
-**Why look at severity first?** There are 183 items. A good analyst fixes the Critical ones first, because they give the most danger for the least effort.
+**Why look at severity first?** 
+- There are 183 items. A good analyst fixes the Critical ones first, because they give the most danger for the least effort.
 
 ![nessus1](images/nessus-scan-1.png)
 
@@ -418,13 +422,17 @@ Open the scan. You will see three tabs:
 | CVSS v3 / v2 | 9.8 / 7.5 |
 | CVEs | CVE-2020-1938, CVE-2020-1745 |
 
-**What it means:** An attacker with no login can read files from the web app. If the server allows file upload, the attacker could upload JSP code and run commands on the server.
+**What it means:** 
+- An attacker with no login can read files from the web app. If the server allows file upload, the attacker could upload JSP code and run commands on the server.
 
-**Evidence from Nessus:** The plugin output says Nessus was able to exploit the issue. It sent an AJP request and got back the `WEB-INF/web.xml` file.
+**Evidence from Nessus:** 
+- The plugin output says Nessus was able to exploit the issue. It sent an AJP request and got back the `WEB-INF/web.xml` file.
 
-**Fix:** Require authorization on the AJP connector, or upgrade Tomcat to 7.0.100, 8.5.51, 9.0.31 or later.
+**Fix:** 
+- Require authorization on the AJP connector, or upgrade Tomcat to 7.0.100, 8.5.51, 9.0.31 or later.
 
-**Why it is easy to miss:** Port 8009 is the AJP door, not the normal web door (8180). Many people protect only the web door and forget the AJP door.
+**Why it is easy to miss:** 
+- Port 8009 is the AJP door, not the normal web door (8180). Many people protect only the web door and forget the AJP door.
 
 ![nessus2](images/nessus-scan-2.png)
 ![nessus2](images/nessus-scan-3.png)
@@ -452,7 +460,7 @@ Open the plugin **Nessus Scan Information** (plugin 19506). It shows:
 | CGI scanning / web application tests | disabled |
 | Scan time | 522 seconds |
 
-**Why this matters:** This tells the reader how much to trust the result. The scan was **uncredentialed**, so Nessus only saw the outside of the machine. It could not check installed packages from the inside, so a real login would probably find even more problems.
+**Why this matters:** This tells how much to trust the result. The scan was **uncredentialed**, so Nessus only saw the outside of the machine. It could not check installed packages from the inside, so a real login would probably find even more problems.
 
 ### Step 7: Note the Open Port Re-check warning
 
@@ -473,7 +481,7 @@ Can you find any exploit related to this vulnerability?
 -> Yes. Ghostcat is widely known and has public proof-of-concept (PoC) and exploit scripts such as Python scripts exploiting AJP file inclusion/read and, when paired with an upload vector, JSP remote code execution.
 
 Find CVE for this vulnerability.
--> CVE-2020-1938 (and CVE-2020-1745 as listed in your Ghostcat finding details).
+-> CVE-2020-1938 and CVE-2020-1745 as listed in my Ghostcat finding details.
 
 ## Summary
 
