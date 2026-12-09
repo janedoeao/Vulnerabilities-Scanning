@@ -59,6 +59,7 @@ nmap -p 8000 localhost
 ![Basic Nmap scan](images/a2-nmap-basic.png)
 
 Question: *What is the output?*
+
 **Output:**
 ```
 PORT     STATE SERVICE
