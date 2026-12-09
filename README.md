@@ -8,7 +8,8 @@
 
 ## About this lab
 
-**What is scanning?** After reconnaissance, scanning is the step where we actively send packets to a target to learn more. It tells us which hosts are alive, which ports are open, which services are running, and sometimes which version or OS they use. In short, it turns raw information like an IP address, into useful data like "port 22 is running OpenSSH".
+**What is scanning?** 
+- After reconnaissance, scanning is the step where we actively send packets to a target to learn more. It tells us which hosts are alive, which ports are open, which services are running, and sometimes which version or OS they use. In short, it turns raw information like an IP address, into useful data like "port 22 is running OpenSSH".
 
 ### Environment
 
