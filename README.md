@@ -72,7 +72,6 @@ PORT     STATE SERVICE
 - `-p 8000` tells Nmap to test only port 8000. Without `-p`, Nmap scans its default 1000 most common ports.
 - `open` means something accepted the connection, which is my Python server.
 - `http-alt` is only Nmap's *guess*. Nmap has a list of well-known ports and their usual services, and 8000 is on the list as "alternate HTTP". It did not look at the service yet.
-- Nmap also warned that `localhost` has 2 IPs (`127.0.0.1` for IPv4 and `::1` for IPv6) and used the IPv4 one.
 
 ### Step 3: Scan with different features 
 
