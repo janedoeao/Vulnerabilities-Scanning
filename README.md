@@ -470,18 +470,23 @@ Plugin 10919 says ports **5432** and **25** were open at the start but closed la
 ---
 **Questions**
 What is the affected Port number?
+
 -> 8009 (the Apache JServ Protocol / AJP connector port).
 
 What is the Affected protocol?
+
 -> TCP (carrying the AJP — Apache JServ Protocol — connector traffic).
 
 What is the CVSS Score of vulnerability found?
+
 -> CVSS v3: 9.8CVSS v2: 7.5
 
 Can you find any exploit related to this vulnerability?
+
 -> Yes. Ghostcat is widely known and has public proof-of-concept (PoC) and exploit scripts such as Python scripts exploiting AJP file inclusion/read and, when paired with an upload vector, JSP remote code execution.
 
 Find CVE for this vulnerability.
+
 -> CVE-2020-1938 and CVE-2020-1745 as listed in my Ghostcat finding details.
 
 ## Summary
