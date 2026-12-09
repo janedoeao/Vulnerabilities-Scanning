@@ -336,6 +336,8 @@ It looks like base64, so I decoded it:
 echo U1VDVEYyMDIze2FpX2lzX2Nvb2x9 | base64 -d
 ```
 
+![Packet 37 in Wireshark-1](images/decode-metasploit.png)
+
 **Flag:** `SUCTF2023{ai_is_cool}`
 
 **Why:** This is an ICMP covert channel. Data is hidden inside ping packets, because many firewalls allow ping traffic.
