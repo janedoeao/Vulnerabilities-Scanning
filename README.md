@@ -68,7 +68,7 @@ PORT     STATE SERVICE
 
 **Answer:** Port 8000 is **open**, and Nmap names the service `http-alt`. The host is up with very low latency (0.00051 s), and the scan finished in 0.15 seconds.
 
-**Why / meaning:**
+**Why or meaning:**
 - `-p 8000` tells Nmap to test only port 8000. Without `-p`, Nmap scans its default 1000 most common ports.
 - `open` means something accepted the connection, which is my Python server.
 - `http-alt` is only Nmap's *guess*. Nmap has a list of well-known ports and their usual services, and 8000 is on the list as "alternate HTTP". It did not look at the service yet.
@@ -91,6 +91,7 @@ nmap -sV -p 8000 localhost
 8000/tcp open  http  SimpleHTTPServer 0.6 (Python 3.14.10)
 ```
 Question: *Is there a difference with the output?*
+
 **Difference:** There is a new **VERSION** column, and the service name changed from `http-alt` to `http`. Nmap now knows the exact software: *SimpleHTTPServer 0.6 on Python 3.14.10*.
 
 **Why:** With `-sV`, Nmap sends real probes to the open port and reads the reply (the banner). So it identifies what is *really* running, instead of guessing from the port number. This is why the scan took **6.93 seconds** instead of 0.15 seconds. It has more work to do.
