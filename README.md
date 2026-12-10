@@ -1,4 +1,4 @@
-# Lab 6: Scanning
+# Lab 6 Scanning Report
 
 | | |
 |---|---|
@@ -6,9 +6,53 @@
 | **Class** | B01-L01 |
 | **Lab parts** | Lab A (Nmap), Lab B (Metasploit port scanning), Lab C (pcap file analysis) |
 
-## About this lab
+## Table of Contents
 
-**What is scanning?** 
+- [What is scanning?](#what-is-scanning)
+  - [Environment](#environment)
+  - [Targets (and permission)](#targets-and-permission)
+- [Lab A: Nmap](#lab-a-nmap)
+  - [Step 1: Prepare the target](#step-1-prepare-the-target)
+  - [Step 2: Basic scan](#step-2-basic-scan)
+  - [Step 3: Scan with different features](#step-3-scan-with-different-features)
+    - [`-sV` (service version detection)](#-sv-service-version-detection)
+    - [`-v` (verbose)](#-v-verbose)
+    - [`-sT` (TCP connect scan)](#-st-tcp-connect-scan)
+    - [Summary answer: Is there a difference?](#summary-answer-is-there-a-difference)
+  - [Step 4: Scan another site](#step-4-scan-another-site)
+    - [First 100 ports](#first-100-ports)
+    - [Ports 1 to 1000](#ports-1-to-1000)
+  - [Step 5: Other features from `nmap --help`](#step-5-other-features-from-nmap---help)
+    - [`-F` (fast scan)](#-f-fast-scan)
+  - [Lab A: what I learned](#lab-a-what-i-learned)
+- [Lab B: Metasploit port scanning](#lab-b-metasploit-port-scanning)
+  - [Step 1: Start Metasploit](#step-1-start-metasploit)
+  - [Step 2: Search for port scanners](#step-2-search-for-port-scanners)
+  - [Step 3: Choose the SYN scanner](#step-3-choose-the-syn-scanner)
+  - [Step 4 to 6: Set the options](#step-4-to-6-set-the-options)
+  - [Step 7: Run the scan](#step-7-run-the-scan)
+  - [A problem I had on the way](#a-problem-i-had-on-the-way)
+  - [What is the result? Is it the same as the result in Nmap?](#what-is-the-result-is-it-the-same-as-the-result-in-nmap)
+- [Lab C: File analysis](#lab-c-file-analysis)
+  - [Part 1: Flag in packet1.pcap](#part-1-flag-in-packet1pcap)
+  - [Part 2: Transferred file in packet2.pcap](#part-2-transferred-file-in-packet2pcap)
+  - [Part 3: Nmap output, TTL and Nessus](#part-3-nmap-output-ttl-and-nessus)
+    - [Step 1: Open Nessus](#step-1-open-nessus)
+    - [Step 2: Import the file](#step-2-import-the-file)
+    - [Step 3: Read the results](#step-3-read-the-results)
+    - [Step 4: Open the Ghostcat finding](#step-4-open-the-ghostcat-finding)
+    - [Step 5: Look at the other Critical findings](#step-5-look-at-the-other-critical-findings)
+    - [Step 6: Check how the scan was run](#step-6-check-how-the-scan-was-run)
+    - [Step 7: Note the Open Port Re-check warning](#step-7-note-the-open-port-re-check-warning)
+  - [Questions](#questions)
+  - [Summary](#summary)
+  - [Conclusion](#conclusion)
+- [Overall conclusion](#overall-conclusion)
+
+---
+
+## What is scanning?
+
 - After reconnaissance, scanning is the step where we actively send packets to a target to learn more. It tells us which hosts are alive, which ports are open, which services are running, and sometimes which version or OS they use. In short, it turns raw information like an IP address, into useful data like "port 22 is running OpenSSH".
 
 ### Environment
@@ -364,7 +408,7 @@ And got the result which is **EXMACHINAAVA** or **EX MACHINA AVA**
 
 ### Part 3: Nmap output, TTL and Nessus
 
-### Step 1: Open Nessus
+#### Step 1: Open Nessus
 
 **How:**
 1. Start the Nessus service on your computer.
@@ -372,7 +416,7 @@ And got the result which is **EXMACHINAAVA** or **EX MACHINA AVA**
 
 !! Im using a student email to get a free access using this tools
 
-### Step 2: Import the file
+#### Step 2: Import the file
 
 **How:**
 1. Go to **My Scans**.
@@ -384,7 +428,7 @@ And got the result which is **EXMACHINAAVA** or **EX MACHINA AVA**
 
 ![nessus](images/nessus-scan.png)
 
-### Step 3: Read the results
+#### Step 3: Read the results
 
 Open the scan. You will see three tabs:
 
@@ -411,7 +455,7 @@ Open the scan. You will see three tabs:
 
 ![nessus1](images/nessus-scan-1.png)
 
-### Step 4: Open the Ghostcat finding
+#### Step 4: Open the Ghostcat finding
 
 **How:** In the **Vulnerabilities** tab, search for `Ghostcat` and click it.
 
@@ -438,7 +482,7 @@ Open the scan. You will see three tabs:
 ![nessus2](images/nessus-scan-2.png)
 ![nessus2](images/nessus-scan-3.png)
 
-### Step 5: Look at the other Critical findings
+#### Step 5: Look at the other Critical findings
 
 | Finding | Port | Why it is dangerous |
 |---|---|---|
@@ -448,7 +492,7 @@ Open the scan. You will see three tabs:
 | VNC password `password` | 5900 | Anyone can log in with a weak password |
 | Debian weak SSH/SSL keys | 22, 25, 5432 | The keys can be guessed |
 
-### Step 6: Check how the scan was run
+#### Step 6: Check how the scan was run
 
 Open the plugin **Nessus Scan Information** (plugin 19506). It shows:
 
@@ -463,12 +507,12 @@ Open the plugin **Nessus Scan Information** (plugin 19506). It shows:
 
 **Why this matters:** This tells how much to trust the result. The scan was **uncredentialed**, so Nessus only saw the outside of the machine. It could not check installed packages from the inside, so a real login would probably find even more problems.
 
-### Step 7: Note the Open Port Re-check warning
+#### Step 7: Note the Open Port Re-check warning
 
 Plugin 10919 says ports **5432** and **25** were open at the start but closed later. The scan may have frozen these services.
 
----
-**Questions**
+### Questions
+
 What is the affected Port number?
 
 -> 8009 (the Apache JServ Protocol / AJP connector port).
@@ -489,7 +533,7 @@ Find CVE for this vulnerability.
 
 -> CVE-2020-1938 and CVE-2020-1745 as listed in my Ghostcat finding details.
 
-## Summary
+### Summary
 
 | Part | What I did | Result |
 |---|---|---|
@@ -497,10 +541,11 @@ Find CVE for this vulnerability.
 | 2 | Followed the FTP data stream | File `global_thermonuclear_war.gamerules.txt` |
 | 3 | Imported `Network_Scan.nessus` into Nessus | 9 Critical, 7 High, 30 Medium, 6 Low, 131 Info |
 
-## Conclusion
+### Conclusion
 
 I found the flag by looking for the one packet that was different from the normal ones, then decoded it with Base64. I found the transferred file by following the FTP stream, and I saw that FTP shows everything in clear text. In Nessus, I imported the saved scan and checked the severity levels, the Ghostcat finding and the scan settings. The main lesson is to look for what is different, and to check how a scan was run before trusting its results.
 
+---
 
 ## Overall conclusion
 
